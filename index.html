@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake | Premium Arcade Experience</title>
+    <meta name="description"
+        content="A modern, glassmorphism-themed Snake game with smooth controls and high-score tracking.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="glass-panel hud">
+            <div class="score-container">
+                <span class="label">SCORE</span>
+                <span id="current-score" class="value">000</span>
+            </div>
+            <div class="title-section">
+                <h1 class="game-title">NEON SNAKE</h1>
+                <div id="user-status" class="user-status">
+                    <button id="auth-btn" class="btn-profile">LOGIN</button>
+                    <span id="username-display" class="username hidden"></span>
+                </div>
+            </div>
+            <div class="score-container">
+                <span class="label">BEST</span>
+                <span id="high-score" class="value">000</span>
+            </div>
+        </header>
+
+        <main class="game-area">
+            <div class="canvas-wrapper glass-panel">
+                <canvas id="game-canvas"></canvas>
+
+                <div id="start-screen" class="overlay active">
+                    <div class="glass-content">
+                        <h2>Ready to Slither?</h2>
+                        <p>Use Arrow Keys or WASD to move. On mobile, swipe in the direction you want to go.</p>
+                        <button id="start-button" class="btn-primary">START GAME</button>
+                    </div>
+                </div>
+
+                <div id="game-over-screen" class="overlay">
+                    <div class="glass-content">
+                        <h2 class="text-danger">GAME OVER</h2>
+                        <p>You hit a wall or yourself!</p>
+                        <div class="final-scores">
+                            <div class="final-score">
+                                <span class="label">SCORE</span>
+                                <span id="final-score-val" class="value">0</span>
+                            </div>
+                        </div>
+                        <button id="restart-button" class="btn-primary">TRY AGAIN</button>
+                    </div>
+                </div>
+
+                <!-- Auth Modal -->
+                <div id="auth-modal" class="overlay">
+                    <div class="glass-content auth-form">
+                        <h2 id="auth-title">Login</h2>
+                        <div class="form-group">
+                            <input type="text" id="auth-username" placeholder="Username" autocomplete="off">
+                            <input type="password" id="auth-password" placeholder="Password">
+                        </div>
+                        <p id="auth-error" class="text-danger hidden"></p>
+                        <button id="auth-submit" class="btn-primary">SUBMIT</button>
+                        <p id="auth-toggle" class="toggle-text">Don't have an account? <span>Register</span></p>
+                        <button class="btn-close"
+                            onclick="document.getElementById('auth-modal').classList.remove('active')">×</button>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Overlay -->
+                <div id="leaderboard-overlay" class="overlay">
+                    <div class="glass-content leaderboard">
+                        <h2>Top Players</h2>
+                        <div id="leaderboard-list" class="leaderboard-list">
+                            <!-- Populated by JS -->
+                        </div>
+                        <button class="btn-primary" onclick="window.location.reload()">CLOSE</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="controls-hint glass-panel">
+            <div class="desktop-controls">
+                <span><kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd>
+                    <kbd>D</kbd></span>
+            </div>
+            <button id="view-leaderboard" class="btn-leaderboard">GLOBAL LEADERBOARD</button>
+            <div class="mobile-hint">
+                <span>Swipe to control the snake</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="controls.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
